@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>말소리에 묻힌 수수께끼</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    min-height: 100vh;
+    background: #000;
+    color: #c8c8c8;
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px 80px;
+    line-height: 1;
+  }
+
+  .title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(22px, 5vw, 42px);
+    font-weight: 400;
+    color: #4abf4a;
+    letter-spacing: .08em;
+    text-align: center;
+    margin-bottom: 60px;
+    line-height: 1.4;
+  }
+
+  .puzzle-block {
+    width: 100%;
+    max-width: 580px;
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  .puzzle-block p {
+    font-size: 15px;
+    line-height: 2.5;
+    color: #c8c8c8;
+  }
+
+  .puzzle-block .sep {
+    margin: 8px 0;
+    border: none;
+    border-top: 1px solid #161616;
+  }
+
+  .answer-section {
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+  }
+
+  .answer-label {
+    font-size: 11px;
+    color: #333;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .answer-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #1e1e1e;
+    outline: none;
+    width: 100%;
+    text-align: center;
+    font-family: 'Courier Prime', monospace;
+    font-size: 18px;
+    color: #d8d8d8;
+    padding: 8px 0;
+    caret-color: #4abf4a;
+    letter-spacing: .1em;
+    transition: border-color .4s;
+  }
+
+  .answer-input::placeholder { color: transparent; }
+
+  .hint {
+    margin-top: 14px;
+    font-size: 11px;
+    color: #1e1e1e;
+    letter-spacing: .1em;
+  }
+
+  .msg-wrong {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #6a2a2a;
+    letter-spacing: .1em;
+    display: none;
+  }
+
+  #reveal {
+    display: none;
+    margin-top: 72px;
+    width: 100%;
+    max-width: 540px;
+  }
+
+  .rs {
+    text-align: center;
+    margin-bottom: 52px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .9s ease, transform .9s ease;
+  }
+
+  .rs.visible { opacity: 1; transform: translateY(0); }
+
+  .rdiv {
+    border: none;
+    border-top: 1px solid #141414;
+    margin: 0 auto 36px;
+    width: 48px;
+  }
+
+  .rlabel {
+    font-size: 10px;
+    color: #252525;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .rs p {
+    font-size: 14px;
+    line-height: 2.3;
+    color: #555;
+  }
+
+  .rs .hl { color: #bbb; }
+
+  .count-block {
+    margin: 22px auto 0;
+    text-align: center;
+    line-height: 3;
+    font-size: 13px;
+  }
+
+  .nh { color: #6abf6a; font-weight: 700; }
+  .nd { color: #202020; font-size: 11px; }
+
+  .result-line {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid #141414;
+  }
+
+  .result-label-sm {
+    font-size: 10px;
+    color: #253525;
+    letter-spacing: .2em;
+    margin-bottom: 10px;
+  }
+
+  .result-num {
+    font-size: 17px;
+    color: #6abf6a;
+    letter-spacing: .14em;
+    font-weight: 700;
+  }
+
+  .expl-item { margin-bottom: 30px; }
+
+  .expl-tag {
+    font-size: 10px;
+    color: #2a2a2a;
+    letter-spacing: .14em;
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .closing p { font-size: 14px; line-height: 2.5; color: #444; }
+  .closing .cl-main { color: #777; }
+
+  @media (max-width: 500px) {
+    .puzzle-block p { font-size: 13.5px; }
+    .answer-input { font-size: 16px; }
+    .count-block { font-size: 11.5px; line-height: 2.8; }
+    .result-num { font-size: 14px; letter-spacing: .08em; }
+  }
+</style>
+</head>
+<body>
+
+<div class="title">말소리에 묻힌 수수께끼</div>
+
+<div class="puzzle-block">
+  <p>찾아라.</p>
+  <p>이 문제에는</p>
+  <p>그 유명하다는 아르키메데스마저도 놀랄</p>
+  <p>잘보이지않을 수수께끼를 숨겼네</p>
+  <hr class="sep">
+  <p>없었더라면 대항해시대마저도 허무맹랑이었으리라</p>
+  <hr class="sep">
+  <p>온전무결하도다 태연자약하였다네만</p>
+  <hr class="sep">
+  <p>형상은 다시 맴돈다</p>
+  <hr class="sep">
+  <p>불가사의하거니와 루돌프도 울었으리라네</p>
+</div>
+
+<div class="answer-section">
+  <div class="answer-label">answer</div>
+  <input class="answer-input" id="ans" type="text" autocomplete="off" spellcheck="false" />
+  <div class="hint">enter 키로 제출</div>
+  <div class="msg-wrong" id="wrong">오답입니다.</div>
+</div>
+
+<div id="reveal">
+
+  <div class="rs" id="s0">
+    <hr class="rdiv">
+    <div class="rlabel">correct</div>
+    <p>정답을 확인하셨습니다.<br>풀이를 진행합니다.</p>
+  </div>
+
+  <div class="rs" id="s1">
+    <hr class="rdiv">
+    <div class="rlabel">풀이</div>
+    <p>이 글 안에는 수열이 숨어 있습니다.</p>
+    <p>띄어쓰기로 끊긴 각 덩어리의 <span class="hl">음절 수</span>를 순서대로 읽으면</p>
+    <div class="count-block">
+      <span class="nh">찾아라</span><span class="nd">(3)</span>&ensp;
+      <span class="nh">이</span><span class="nd">(1)</span>&ensp;
+      <span class="nh">문제에는</span><span class="nd">(4)</span>&ensp;
+      <span class="nh">그</span><span class="nd">(1)</span>&ensp;
+      <span class="nh">유명하다는</span><span class="nd">(5)</span>&ensp;
+      <span class="nh">아르키메데스마저도</span><span class="nd">(9)</span>&ensp;
+      <span class="nh">놀랄</span><span class="nd">(2)</span>&ensp;
+      <span class="nh">잘보이지않을</span><span class="nd">(6)</span><br>
+      <span class="nh">수수께끼를</span><span class="nd">(5)</span>&ensp;
+      <span class="nh">숨겼네</span><span class="nd">(3)</span>&ensp;
+      <span class="nh">없었더라면</span><span class="nd">(5)</span>&ensp;
+      <span class="nh">대항해시대마저도</span><span class="nd">(8)</span>&ensp;
+      <span class="nh">허무맹랑이었으리라</span><span class="nd">(9)</span><br>
+      <span class="nh">온전무결하도다</span><span class="nd">(7)</span>&ensp;
+      <span class="nh">태연자약하였다네만</span><span class="nd">(9)</span><br>
+      <span class="nh">형상은</span><span class="nd">(3)</span>&ensp;
+      <span class="nh">다시</span><span class="nd">(2)</span>&ensp;
+      <span class="nh">맴돈다</span><span class="nd">(3)</span><br>
+      <span class="nh">불가사의하거니와</span><span class="nd">(8)</span>&ensp;
+      <span class="nh">루돌프도</span><span class="nd">(4)</span>&ensp;
+      <span class="nh">울었으리라네</span><span class="nd">(6)</span>
+    </div>
+    <div class="result-line">
+      <div class="result-label-sm">RESULT</div>
+      <div class="result-num">3.14159265358979323846</div>
+    </div>
+  </div>
+
+  <div class="rs" id="s2">
+    <hr class="rdiv">
+    <div class="rlabel">각 문장에 대하여</div>
+    <p style="margin-bottom:34px;">뒤의 문장들은 힌트이자 방해 요소였습니다.</p>
+
+    <div class="expl-item">
+      <div class="expl-tag">대항해시대</div>
+      <p>원주율은 지구 곡면 계산에 쓰입니다.<br>없었다면 항로도 없었을 것입니다.</p>
+    </div>
+    <div class="expl-item">
+      <div class="expl-tag">온전무결하도다&ensp;태연자약하였다네만</div>
+      <p>π는 상수입니다. 변하지 않는 수.<br>언제나 그 자리에 있습니다.</p>
+    </div>
+    <div class="expl-item">
+      <div class="expl-tag">형상은 다시 맴돈다</div>
+      <p>원. 순환. 되돌아오는 형태.</p>
+    </div>
+    <div class="expl-item">
+      <div class="expl-tag">루돌프</div>
+      <p>루돌프 판 쾰른 —<br>평생을 바쳐 π를 35자리까지 계산한 수학자.</p>
+      <p style="margin-top:8px;">독일에서는 π를 한때 루돌프의 수라 불렀습니다.<br>그의 묘비에 그 숫자가 새겨졌습니다.</p>
+      <p style="margin-top:8px;">원주율이 사라진다면, 그의 평생의 업적도 함께 사라집니다.<br>그러니 울 수밖에 없습니다.</p>
+    </div>
+
+    <p>뒤의 문장만으로 정답을 확정하기는 거의 불가능합니다.</p>
+    <p>해석에 따라 원주율 이외의 답도 가능하기 때문입니다.</p>
+  </div>
+
+  <div class="rs closing" id="s3">
+    <hr class="rdiv">
+    <p class="cl-main">실제론 글의 구조 그 자체의 패턴에<br>정답의 단서가 들어있다는 점이<br>이 문제의 핵심 포인트였습니다.</p>
+    <p style="margin-top:30px;">즐겨주셔서 감사합니다.</p>
+    <p>다른 퀴즈로 돌아오겠습니다.</p>
+  </div>
+
+</div>
+
+<script>
+const OK = ["π","파이","pi","원주율","3.14","원주율(π)","π(파이)","파이(π)","원주율 π"];
+function norm(s){ return s.trim().toLowerCase().replace(/\s+/g,'').replace(/[()（）]/g,''); }
+function check(v){
+  const n = norm(v);
+  return OK.some(c => norm(c) === n) || /^3\.14159/.test(n) || n==='π' || n==='pi' || n.includes('원주율') || n.includes('파이');
+}
+function wait(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+async function run(){
+  document.getElementById('reveal').style.display = 'block';
+  const steps = ['s0','s1','s2','s3'];
+  const times = [100, 1400, 2200, 2200];
+  for(let i = 0; i < steps.length; i++){
+    await wait(times[i]);
+    document.getElementById(steps[i]).classList.add('visible');
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  }
+}
+
+document.getElementById('ans').addEventListener('keydown', function(e){
+  if(e.key !== 'Enter') return;
+  const v = this.value.trim();
+  if(!v) return;
+  const w = document.getElementById('wrong');
+  if(check(v)){
+    w.style.display = 'none';
+    this.disabled = true;
+    this.style.color = '#6abf6a';
+    this.style.borderBottomColor = '#1a2a1a';
+    run();
+  } else {
+    w.style.display = 'block';
+    this.value = '';
+    this.focus();
+  }
+});
+</script>
+</body>
+</html>
