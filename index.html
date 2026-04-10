@@ -24,7 +24,7 @@
 
   .title {
     font-family: 'Noto Serif KR', serif;
-    font-size: clamp(22px, 5vw, 42px);
+    font-size: clamp(26px, 5.5vw, 50px);
     font-weight: 400;
     color: #4abf4a;
     letter-spacing: .08em;
@@ -41,7 +41,7 @@
   }
 
   .puzzle-block p {
-    font-size: 15px;
+    font-size: 18px;
     line-height: 2.5;
     color: #c8c8c8;
   }
@@ -59,7 +59,7 @@
   }
 
   .answer-label {
-    font-size: 11px;
+    font-size: 13px;
     color: #333;
     letter-spacing: .2em;
     text-transform: uppercase;
@@ -74,7 +74,7 @@
     width: 100%;
     text-align: center;
     font-family: 'Courier Prime', monospace;
-    font-size: 18px;
+    font-size: 21px;
     color: #d8d8d8;
     padding: 8px 0;
     caret-color: #4abf4a;
@@ -86,14 +86,14 @@
 
   .hint {
     margin-top: 14px;
-    font-size: 11px;
+    font-size: 13px;
     color: #1e1e1e;
     letter-spacing: .1em;
   }
 
   .msg-wrong {
     margin-top: 20px;
-    font-size: 12px;
+    font-size: 14px;
     color: #6a2a2a;
     letter-spacing: .1em;
     display: none;
@@ -124,7 +124,7 @@
   }
 
   .rlabel {
-    font-size: 10px;
+    font-size: 12px;
     color: #252525;
     letter-spacing: .22em;
     text-transform: uppercase;
@@ -132,7 +132,7 @@
   }
 
   .rs p {
-    font-size: 14px;
+    font-size: 16px;
     line-height: 2.3;
     color: #555;
   }
@@ -143,11 +143,11 @@
     margin: 22px auto 0;
     text-align: center;
     line-height: 3;
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .nh { color: #6abf6a; font-weight: 700; }
-  .nd { color: #202020; font-size: 11px; }
+  .nd { color: #202020; font-size: 13px; }
 
   .result-line {
     margin-top: 26px;
@@ -156,14 +156,14 @@
   }
 
   .result-label-sm {
-    font-size: 10px;
+    font-size: 12px;
     color: #253525;
     letter-spacing: .2em;
     margin-bottom: 10px;
   }
 
   .result-num {
-    font-size: 17px;
+    font-size: 20px;
     color: #6abf6a;
     letter-spacing: .14em;
     font-weight: 700;
@@ -172,21 +172,34 @@
   .expl-item { margin-bottom: 30px; }
 
   .expl-tag {
-    font-size: 10px;
+    font-size: 15px;
     color: #2a2a2a;
     letter-spacing: .14em;
     font-style: italic;
     margin-bottom: 10px;
   }
 
-  .closing p { font-size: 14px; line-height: 2.5; color: #444; }
+  .closing p { font-size: 16px; line-height: 2.5; color: #444; }
   .closing .cl-main { color: #777; }
 
+  .yt-link {
+    position: fixed;
+    bottom: 18px;
+    right: 22px;
+    font-size: 10px;
+    color: #252525;
+    text-decoration: none;
+    letter-spacing: .08em;
+    transition: color .3s;
+    z-index: 10;
+  }
+  .yt-link:hover { color: #555; }
+
   @media (max-width: 500px) {
-    .puzzle-block p { font-size: 13.5px; }
-    .answer-input { font-size: 16px; }
-    .count-block { font-size: 11.5px; line-height: 2.8; }
-    .result-num { font-size: 14px; letter-spacing: .08em; }
+    .puzzle-block p { font-size: 15.5px; }
+    .answer-input { font-size: 18px; }
+    .count-block { font-size: 13.5px; line-height: 2.8; }
+    .result-num { font-size: 17px; letter-spacing: .08em; }
   }
 </style>
 </head>
@@ -230,7 +243,7 @@
     <p>이 글 안에는 수열이 숨어 있습니다.</p>
     <p>띄어쓰기로 끊긴 각 덩어리의 <span class="hl">음절 수</span>를 순서대로 읽으면</p>
     <div class="count-block">
-      <span class="nh">찾아라</span><span class="nd">(3)</span>&ensp;
+      <span class="nh">찾아라</span><span class="nd">(3)</span><span class="nh">.</span>&ensp;
       <span class="nh">이</span><span class="nd">(1)</span>&ensp;
       <span class="nh">문제에는</span><span class="nd">(4)</span>&ensp;
       <span class="nh">그</span><span class="nd">(1)</span>&ensp;
@@ -295,6 +308,8 @@
 
 </div>
 
+<a class="yt-link" href="https://www.youtube.com/@0zugzwang1" target="_blank" rel="noopener">@0zugzwang1</a>
+
 <script>
 const OK = ["π","파이","pi","원주율","3.14","원주율(π)","π(파이)","파이(π)","원주율 π"];
 function norm(s){ return s.trim().toLowerCase().replace(/\s+/g,'').replace(/[()（）]/g,''); }
@@ -311,7 +326,7 @@ async function run(){
   for(let i = 0; i < steps.length; i++){
     await wait(times[i]);
     document.getElementById(steps[i]).classList.add('visible');
-    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    document.getElementById(steps[i]).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 }
 
@@ -333,5 +348,6 @@ document.getElementById('ans').addEventListener('keydown', function(e){
   }
 });
 </script>
+
 </body>
 </html>
